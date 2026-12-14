@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Pusat Carian Borang PERKESO - Cari, tapis dan muat turun semua borang rasmi PERKESO mengikut kategori seperti pendaftaran, tuntutan, SIP, pekerja asing, SKSSR, SPS, rayuan dan bayaran balik.">
+    <meta name="description" content="Pusat Carian Borang PERKESO - Cari, tapis dan muat turun 91 borang rasmi PERKESO mengikut kategori, serta guna senarai semak permohonan kemalangan, pencen ilat, pencen penakat, SIP, SKSSR dan SPS.">
     <meta name="keywords" content="PERKESO, borang PERKESO, SOCSO forms, Borang 34, SIP, SKSSR, SPS, faedah PERKESO, Keningau, Sabah, download borang PERKESO">
     <meta name="author" content="WajuTech">
     <meta name="robots" content="index, follow">
@@ -15,15 +15,15 @@
     <meta property="og:locale" content="ms_MY">
     <meta property="og:site_name" content="Pusat Carian Borang PERKESO">
     <meta property="og:title" content="Pusat Carian Borang PERKESO Keningau">
-    <meta property="og:description" content="Cari, tapis dan muat turun 89 borang rasmi PERKESO dalam 15 kategori — pautan terus dari perkeso.gov.my.">
+    <meta property="og:description" content="Cari 91 borang rasmi PERKESO dan guna 11 senarai semak permohonan — kemalangan, HUK, pencen ilat, pencen penakat, SIP, SKSSR dan SPS.">
     <meta property="og:image" content="https://i.postimg.cc/ZY8Wq41s/Gemini-Generated-Image-4rl9bu4rl9bu4rl9.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pusat Carian Borang PERKESO Keningau">
-    <meta name="twitter:description" content="Cari, tapis dan muat turun 89 borang rasmi PERKESO dalam 15 kategori — pautan terus dari perkeso.gov.my.">
+    <meta name="twitter:description" content="Cari 91 borang rasmi PERKESO dan guna 11 senarai semak permohonan — kemalangan, HUK, pencen ilat, pencen penakat, SIP, SKSSR dan SPS.">
 
-    <title>Pusat Carian Borang PERKESO Keningau | Direktori 89 Borang Rasmi</title>
+    <title>Pusat Carian Borang PERKESO Keningau | 91 Borang &amp; Senarai Semak Permohonan</title>
 
     <!-- Preconnect Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,7 @@
                 </div>
             </a>
             <nav class="main-nav" aria-label="Navigasi utama">
+                <a href="#semakan">Senarai Semak</a>
                 <a href="#borang">Senarai Kategori</a>
                 <a href="#carian" class="nav-cta">Cari Borang</a>
             </nav>
@@ -63,6 +64,7 @@
         </div>
         <!-- Mobile drawer menu -->
         <nav id="mobileNav" class="mobile-nav" aria-label="Navigasi mudah alih" hidden>
+            <a href="#semakan">Senarai Semak Permohonan</a>
             <a href="#borang">Senarai Kategori</a>
             <a href="#carian">Cari Borang</a>
             <a href="#hubungi">Hubungi Pejabat</a>
@@ -80,7 +82,7 @@
                 <p class="hero-eyebrow">Direktori Repositori Borang Rasmi PERKESO</p>
                 <h1>Pusat Carian Borang <span class="hl">PERKESO</span></h1>
                 <p class="hero-lead">
-                    Cari, tapis dan muat turun borang rasmi PERKESO mengikut kategori seperti pendaftaran, tuntutan faedah, SIP, pekerja asing, SKSSR, SPS, rayuan dan bayaran balik caruman.
+                    Cari, tapis dan muat turun borang rasmi PERKESO mengikut kategori, serta guna senarai semak permohonan untuk kemalangan, pencen ilat, pencen penakat, SIP, SKSSR dan SPS.
                 </p>
                 <div class="hero-stats">
                     <div class="stat">
@@ -113,6 +115,7 @@
                     <button id="clearSearch" class="clear-btn" aria-label="Kosongkan carian">&times;</button>
                 </div>
                 <p class="search-hint" id="searchHint" aria-live="polite"></p>
+                <a class="search-checklist-link" href="#semakan">Tak pasti dokumen yang perlu dibawa? Guna senarai semak permohonan &rarr;</a>
             </div>
 
             <!-- Penapis kategori (chips) -->
@@ -127,6 +130,20 @@
 
     <!-- ============ MAIN CONTENT (SIDEBAR + FORMS) ============ -->
     <main id="main-content">
+        <!-- ============ SENARAI SEMAK PERMOHONAN ============ -->
+        <section class="checklist-section" id="semakan">
+            <div class="container">
+                <div class="section-title-wrap checklist-title-wrap">
+                    <p class="section-eyebrow">Panduan Permohonan</p>
+                    <h2>Senarai Semak Permohonan</h2>
+                    <p>Pilih jenis permohonan untuk melihat borang, dokumen sokongan dan langkah yang perlu disediakan sebelum ke pejabat PERKESO.</p>
+                </div>
+                <div id="checklistRoot" class="checklist-root" aria-live="polite">
+                    <!-- Dijana oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
         <div class="layout-split">
             <!-- Sidebar kategori (desktop sahaja) -->
             <aside class="cat-nav" id="borang" aria-label="Senarai kategori borang">

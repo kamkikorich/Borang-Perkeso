@@ -2,13 +2,15 @@
 
 Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keningau, Sabah. Semua borang disusun mengikut kategori dengan pautan terus ke laman rasmi [perkeso.gov.my](https://www.perkeso.gov.my).
 
-![Kategori](https://img.shields.io/badge/Kategori-15-blue) ![Borang](https://img.shields.io/badge/Borang-89-green) ![Pautan](https://img.shields.io/badge/Pautan-100%25%20Rasmi-yellow)
+![Kategori](https://img.shields.io/badge/Kategori-15-blue) ![Borang](https://img.shields.io/badge/Borang-91-green) ![Senarai%20Semak](https://img.shields.io/badge/Senarai%20Semak-11-purple) ![Pautan](https://img.shields.io/badge/Pautan-100%25%20Rasmi-yellow)
 
 ## ✨ Ciri-ciri
 
 - 🔍 **Carian langsung** dengan penyorotan kata kunci
 - 🏷️ **Penapis kategori** (chip) — dijana automatik dari data
 - 🎨 **Lencana berwarna** mengikut jenis dokumen (PDF, Senarai Semak, Panduan, Rujukan)
+- ✅ **11 senarai semak permohonan** — kemalangan, HUK, penyakit khidmat, pencen ilat, pencen penakat, kematian bencana kerja, BGB, SIP, SKSSR, SPS & pekerja asing
+- 📊 **Kemajuan dokumen** disimpan dalam pelayar + butang cetak
 - 📱 Sepenuhnya **responsif** (desktop, tablet, telefon)
 - 📞 Maklumat pejabat Keningau (alamat, telefon, jam operasi)
 - ⚡ Laman **statik** — laju & tiada pelayan diperlukan
@@ -19,16 +21,32 @@ Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keninga
 .
 ├── index.html    # Struktur laman
 ├── style.css     # Reka bentuk (warna rasmi PERKESO)
-├── script.js     # Data borang + logik carian/penapis
+├── script.js     # Data borang, senarai semak + logik carian/penapis
 └── README.md
 ```
 
-## 📊 Kandungan (15 Kategori, 89 Borang)
+## ✅ Senarai Semak Permohonan (11)
+
+| Senario | Borang teras | Dokumen kunci |
+|---------|--------------|---------------|
+| Kemalangan / Bencana Kerja (HUS) | Borang 34, PKS(F)1 | IC, MC, laporan polis, bank |
+| Hilang Upaya Kekal (HUK) | FHUK, Senarai Semak HUK, PKS(F)1 | IC, laporan perubatan, slip gaji 6 bulan |
+| Penyakit Khidmat | Borang 34, Laporan Perubatan PK, PKS(F)1 | IC, laporan perubatan/khas, bank |
+| Pencen Ilat | Borang 34, Laporan Perubatan Ilat, BKA-1 | IC, laporan perubatan, bank |
+| Pencen Penakat | Borang 34, BKA-1 | sijil kematian, bukti pertalian, bank |
+| Kematian Bencana Kerja (FOT + FPM) | Borang 34, BKA-1 | sijil kematian, resit pengebumian, pertalian |
+| Bayaran Ganti Belanja | PKS(P)24 / 24A / 26 | resit & bil asal, laporan perubatan |
+| Kehilangan Pekerjaan (SIP) | SIPF 1 | IC, surat berhenti, slip gaji 6 bulan, bank |
+| Suri Rumah (SKSSR) | SR 6 | dokumen bencana/keuzuran/kematian |
+| Pekerjaan Sendiri (SPS) | PS 2 | dokumen bencana/penyakit/kematian |
+| Pekerja Asing | Borang 34-PA | pasport, pas kerja, dokumen sokongan |
+
+## 📊 Kandungan (15 Kategori, 91 Borang)
 
 | # | Kategori | Borang |
 |---|----------|--------|
 | 1 | Pendaftaran Majikan & Pekerja | 11 |
-| 2 | Tuntutan Faedah (Akta 4) | 7 |
+| 2 | Tuntutan Faedah (Akta 4) | 9 |
 | 3 | Perakuan 117 (Akta 4) | 13 |
 | 4 | Perakuan Anak Belajar | 3 |
 | 5 | Laporan Perubatan | 5 |

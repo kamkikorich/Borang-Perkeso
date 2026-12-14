@@ -36,7 +36,9 @@ const CATEGORIES = [
             { "name": "Borang 34 - Butiran Notis dan Tuntutan Faedah", "subcategory": "Borang Utama", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang/Borang34/260626-BORANG_34_BM.pdf" },
             { "name": "Panduan Mengisi Borang 34", "subcategory": "Panduan", "type": "guide", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_Faedah/borang34/Panduan_Mengisi_Borang_34Ver_Feb_2019.pdf" },
             { "name": "Senarai Semak Borang 34", "subcategory": "Senarai Semak", "type": "checklist", "url": "https://www.perkeso.gov.my/images/borang/2024/091224-SS-DokumenBorang34.pdf" },
+            { "name": "Borang PKS(F)1 - Kenyataan Butir-Butir Gaji/Caruman", "subcategory": "Dokumen Sokongan", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang/TuntutanFaedah2022/HUS/4_-_PKSF1.pdf" },
             { "name": "Borang Permohonan Faedah Hilang Upaya Kekal", "subcategory": "FHUK", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang/2024/281025-BORANG_PERMOHONAN_FHUK.pdf" },
+            { "name": "Senarai Semak Tuntutan Faedah Hilang Upaya Kekal (HUK)", "subcategory": "Senarai Semak", "type": "checklist", "url": "https://www.perkeso.gov.my/images/borang/TuntutanFaedah2022/HUK/Checklist_HUK_1.pdf" },
             { "name": "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima", "subcategory": "Bayaran Faedah", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang/Borang%20BKA-1-Pembayaran%20Faedah%20PERKESO%20Melalui%20Akaun%20Bank%20Penerima%28ver_sep2025%29.pdf" },
             { "name": "Borang Pilihan Bayaran Pukal PKS(F)15", "subcategory": "Bayaran Pukal", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_Faedah/bayaran_pukal/BORANG_PKSF15_-_PILIHAN_BAYARAN_PUKAL.pdf" },
             { "name": "Borang Pengesahan Penjaga Penerima PKS(F)17", "subcategory": "Penjaga Penerima", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_Faedah/penjaga_penerima/BORANG%20PKSF%2017%20PENGESAHAN%20PENJAGA%20PENERIMA.pdf" }
@@ -232,6 +234,520 @@ const CATEGORIES = [
 ];
 
 /* ============================================================
+   SENARAI SEMAK PERMOHONAN
+   Disusun mengikut pakej borang rasmi di halaman Permohonan
+   Faedah PERKESO dan senarai semak dokumen rasmi.
+   ============================================================ */
+const CHECKLISTS = [
+    {
+        id: "kemalangan",
+        title: "Kemalangan / Bencana Kerja",
+        subtitle: "Faedah Hilang Upaya Sementara (HUS)",
+        icon: "🦺",
+        scheme: "Akta 4",
+        tag: "Bencana Kerja",
+        desc: "Untuk pekerja yang cedera akibat kemalangan di tempat kerja, semasa menjalankan urusan kerja, dalam perjalanan, atau semasa kecemasan.",
+        eligibility: [
+            "Kemalangan berlaku di tempat kerja, semasa urusan kerja, dalam perjalanan yang dibenarkan, atau semasa kecemasan.",
+            "Cuti sakit disahkan doktor sekurang-kurangnya 4 hari termasuk hari kemalangan.",
+            "Majikan melaporkan kemalangan kepada PERKESO dalam 30 hari."
+        ],
+        forms: [
+            "Borang 34 - Butiran Notis dan Tuntutan Faedah",
+            "Senarai Semak Borang 34",
+            "Borang PKS(F)1 - Kenyataan Butir-Butir Gaji/Caruman",
+            "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima",
+            { name: "Laporan Perubatan - Kecederaan", optional: true }
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan (depan & belakang)" },
+            { label: "Perakuan perubatan atau perakuan cuti sakit", note: "Bawa dokumen asal semasa di kaunter." },
+            { label: "Laporan polis asal atau salinan disahkan", note: "Wajib untuk kemalangan dalam perjalanan." },
+            { label: "Butiran kemalangan oleh majikan", note: "Diisi dalam Borang 34 Bahagian I." },
+            { label: "Slip gaji atau maklumat gaji", note: "Jika diminta untuk pengiraan faedah." },
+            { label: "Penyata atau buku akaun bank pemohon", note: "Untuk pembayaran faedah." }
+        ],
+        steps: [
+            "Dapatkan rawatan dan perakuan cuti sakit daripada doktor.",
+            "Maklumkan kemalangan kepada majikan supaya laporan dibuat dalam 30 hari.",
+            "Isi Borang 34 (Bahagian J) dan PKS(F)1.",
+            "Sediakan dokumen sokongan mengikut senarai.",
+            "Hantar ke pejabat PERKESO atau melalui Portal LINDUNG FAEDAH.",
+            "Simpan salinan dan pantau status permohonan."
+        ],
+        notes: [
+            "HUS dibayar 80% gaji harian purata, minimum RM30 dan maksimum RM158.67 sehari.",
+            "Tiada bayaran HUS untuk hari pekerja hadir bekerja dan menerima gaji.",
+            "Perkhidmatan PERKESO percuma — jangan gunakan agen atau orang tengah berbayar."
+        ],
+        source: {
+            label: "Senarai Semak Borang 34",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224-SS-DokumenBorang34.pdf"
+        }
+    },
+    {
+        id: "huk",
+        title: "Hilang Upaya Kekal (HUK)",
+        subtitle: "Faedah Hilang Upaya Kekal akibat bencana kerja",
+        icon: "♿",
+        scheme: "Akta 4",
+        tag: "Bencana Kerja",
+        desc: "Untuk pekerja yang mengalami hilang upaya kekal akibat bencana pekerjaan atau penyakit khidmat.",
+        eligibility: [
+            "Hilang upaya kekal disahkan akibat bencana pekerjaan atau penyakit khidmat.",
+            "Permohonan dibuat dalam 12 bulan dari tarikh terakhir hilang upaya sementara.",
+            "Taksiran hilang upaya dibuat oleh Jemaah Doktor."
+        ],
+        forms: [
+            "Borang Permohonan Faedah Hilang Upaya Kekal",
+            "Senarai Semak Tuntutan Faedah Hilang Upaya Kekal (HUK)",
+            { name: "Laporan Perubatan - Kecederaan", optional: true },
+            "Borang PKS(F)1 - Kenyataan Butir-Butir Gaji/Caruman",
+            "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan (depan & belakang)" },
+            { label: "Laporan perubatan asal atau salinan disahkan", note: "Dikeluarkan oleh klinik atau hospital." },
+            { label: "Borang PKS(F)1 - Kenyataan Butir-Butir Gaji/Caruman" },
+            { label: "Slip gaji 6 bulan sebelum bulan kemalangan" },
+            { label: "Surat permohonan", note: "Jika ada; borang FHUK tetap perlu diisi." },
+            { label: "Penyata atau buku akaun bank" }
+        ],
+        steps: [
+            "Pastikan rawatan HUS telah selesai atau sedang berjalan.",
+            "Dalam 12 bulan dari tarikh terakhir HUS, isi Borang Permohonan FHUK.",
+            "Dapatkan laporan perubatan dan lengkapkan PKS(F)1.",
+            "Lampirkan slip gaji 6 bulan dan dokumen sokongan.",
+            "Hantar ke pejabat PERKESO untuk rujukan Jemaah Doktor.",
+            "Tunggu taksiran; bayaran dibuat mengikut peratus hilang upaya."
+        ],
+        notes: [
+            "Taksiran 20% ke bawah boleh dibayar secara pukal.",
+            "Taksiran melebihi 20%: 1/5 pukal dan bakinya dibayar bulanan seumur hidup.",
+            "Kadar 90% gaji harian purata, minimum RM30 dan maksimum RM178.50 sehari."
+        ],
+        source: {
+            label: "Senarai Semak Tuntutan HUK",
+            url: "https://www.perkeso.gov.my/images/borang/TuntutanFaedah2022/HUK/Checklist_HUK_1.pdf"
+        }
+    },
+    {
+        id: "penyakit-khidmat",
+        title: "Penyakit Khidmat",
+        subtitle: "Penyakit yang berpunca daripada pekerjaan",
+        icon: "🫁",
+        scheme: "Akta 4",
+        tag: "Penyakit Khidmat",
+        desc: "Untuk penyakit yang berpunca daripada pekerjaan dan tersenarai dalam Jadual Kelima Akta Keselamatan Sosial Pekerja 1969.",
+        eligibility: [
+            "Penyakit berpunca atau terbit daripada pendedahan di tempat kerja.",
+            "Disahkan melalui laporan perubatan dan laporan khas jika perlu.",
+            "Pekerja terdedah kepada risiko tersebut semasa bekerja."
+        ],
+        forms: [
+            "Borang 34 - Butiran Notis dan Tuntutan Faedah",
+            "Senarai Semak Borang 34",
+            "Laporan Perubatan - Penyakit Khidmat",
+            "Borang PKS(F)1 - Kenyataan Butir-Butir Gaji/Caruman",
+            "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan (depan & belakang)" },
+            { label: "Laporan perubatan penyakit khidmat" },
+            { label: "Laporan khas (MRI / X-ray / CT scan / audiogram / NCS / pathology)", note: "Jika berkaitan dengan penyakit." },
+            { label: "Butiran pekerjaan dan pendedahan", note: "Tempat kerja, bahan atau kimia, dan tempoh pendedahan." },
+            { label: "Penyata atau buku akaun bank" },
+            { label: "Slip gaji atau maklumat caruman", note: "Jika diminta." }
+        ],
+        steps: [
+            "Dapatkan pengesahan doktor dan laporan perubatan.",
+            "Isi Borang 34 (Butiran Penyakit Khidmat) dan PKS(F)1.",
+            "Sediakan laporan khas dan bukti pendedahan kerja.",
+            "Hantar ke pejabat PERKESO atau Portal LINDUNG FAEDAH.",
+            "PERKESO akan merujuk kes untuk pengesahan penyakit khidmat."
+        ],
+        notes: [
+            "Penyakit mesti memenuhi definisi Jadual Kelima AKSP 1969.",
+            "Pendedahan kerja perlu disahkan oleh majikan atau pemeriksaan PERKESO.",
+            "Pemprosesan bergantung kepada laporan perubatan yang lengkap."
+        ],
+        source: {
+            label: "Senarai Semak Borang 34",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224-SS-DokumenBorang34.pdf"
+        }
+    },
+    {
+        id: "pencen-ilat",
+        title: "Pencen Ilat",
+        subtitle: "Pencen bulanan akibat keilatan",
+        icon: "🩺",
+        scheme: "Akta 4",
+        tag: "Skim Keilatan",
+        desc: "Pencen bulanan untuk pekerja yang disahkan keilatan dan tidak lagi berupaya mencari nafkah.",
+        eligibility: [
+            "Belum mencapai umur 60 tahun semasa notis keilatan diterima (ada syarat khas untuk umur 60+).",
+            "Disahkan menghidap keilatan oleh Jemaah Doktor atau Jemaah Doktor Rayuan.",
+            "Memenuhi syarat caruman: 24 bulan dalam 40 bulan berturut-turut, atau 2/3 bulan caruman dengan minimum 24 bulan."
+        ],
+        forms: [
+            "Borang 34 - Butiran Notis dan Tuntutan Faedah",
+            "Senarai Semak Borang 34",
+            "Laporan Perubatan - Keilatan",
+            "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan (depan & belakang)" },
+            { label: "Laporan perubatan - Ilat (Peraturan 46(ii))" },
+            { label: "Penyata atau buku akaun bank pemohon" },
+            { label: "Butiran pekerjaan dan caruman", note: "Untuk semakan syarat kelayakan." },
+            { label: "Borang A / BKA-1 - Penyertaan Pembayaran" }
+        ],
+        steps: [
+            "Dapatkan Laporan Perubatan Ilat daripada doktor.",
+            "Isi Borang 34 (Butiran Ilat) dan BKA-1.",
+            "Sediakan Kad Pengenalan dan penyata bank.",
+            "Hantar ke pejabat PERKESO atau melalui Portal LINDUNG FAEDAH.",
+            "Hadir sesi pengesahan Jemaah Doktor jika dipanggil.",
+            "Selepas diluluskan, serahkan Akuan 117 setiap tahun."
+        ],
+        notes: [
+            "Kadar 50% hingga 65% gaji bulanan purata, minimum RM550 sebulan.",
+            "Jika syarat caruman tidak cukup, permohonan mungkin dipertimbangkan untuk Bantuan Ilat (bayaran pukal).",
+            "Penerima perlu mengemukakan Akuan Peraturan 117 setiap tahun untuk meneruskan bayaran."
+        ],
+        source: {
+            label: "Senarai Semak Borang 34",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224-SS-DokumenBorang34.pdf"
+        }
+    },
+    {
+        id: "pencen-penakat",
+        title: "Pencen Penakat",
+        subtitle: "Pencen bulanan kepada tanggungan",
+        icon: "👪",
+        scheme: "Akta 4",
+        tag: "Skim Keilatan",
+        desc: "Pencen bulanan kepada tanggungan apabila orang berinsurans meninggal dunia akibat sebab yang tidak berkaitan dengan pekerjaan.",
+        eligibility: [
+            "OB meninggal dunia sebelum umur 60 tahun, atau semasa menerima Pencen Ilat tanpa mengira umur.",
+            "Memenuhi syarat caruman: 24 bulan dalam 40 bulan berturut-turut, atau 2/3 bulan caruman dengan minimum 24 bulan.",
+            "Kematian tidak berkaitan dengan pekerjaan. Jika berkaitan kerja, gunakan senario Kematian akibat Bencana Kerja."
+        ],
+        forms: [
+            "Borang 34 - Butiran Notis dan Tuntutan Faedah",
+            "Senarai Semak Borang 34",
+            "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima",
+            { name: "Akuan Balu Beragama Islam - FOT / Pencen Penakat (Lampiran A)", optional: true, note: "Bagi waris Islam" }
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan OB" },
+            { label: "Salinan sijil kematian atau permit kubur" },
+            { label: "Salinan sijil nikah atau daftar perkahwinan" },
+            { label: "Salinan Kad Pengenalan balu/duda" },
+            { label: "Salinan sijil lahir atau Kad Pengenalan anak" },
+            { label: "Sijil lahir OB, IC ibu bapa dan sijil lahir adik", note: "Jika OB tiada balu/duda atau anak." },
+            { label: "Sijil kematian ibu/bapa, IC dan sijil lahir datuk/nenek", note: "Jika tiada waris yang lain." },
+            { label: "Penyata atau buku akaun bank pemohon" }
+        ],
+        steps: [
+            "Dapatkan sijil kematian atau permit kubur.",
+            "Isi Borang 34 (Butiran Kematian) dan BKA-1.",
+            "Kumpulkan bukti pertalian mengikut keutamaan waris.",
+            "Hantar ke pejabat PERKESO atau Portal LINDUNG FAEDAH.",
+            "Tunggu kelulusan dan bayaran kepada tanggungan yang layak.",
+            "Serahkan Akuan 117 setiap tahun selepas diluluskan."
+        ],
+        notes: [
+            "Kadar 50% hingga 65% gaji bulanan purata, minimum RM550 sebulan.",
+            "Keutamaan tanggungan: balu/duda, anak, ibu bapa, adik-beradik, datuk/nenek.",
+            "Jika kematian akibat bencana kerja, faedahnya di bawah FOT dan Faedah Pengurusan Mayat."
+        ],
+        source: {
+            label: "Senarai Semak Borang 34",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224-SS-DokumenBorang34.pdf"
+        }
+    },
+    {
+        id: "kematian-bencana",
+        title: "Kematian akibat Bencana Kerja",
+        subtitle: "Faedah Orang Tanggungan (FOT) + Pengurusan Mayat",
+        icon: "⚰️",
+        scheme: "Akta 4",
+        tag: "Bencana Kerja",
+        desc: "Faedah Orang Tanggungan dan Faedah Pengurusan Mayat untuk kematian akibat kemalangan atau penyakit khidmat.",
+        eligibility: [
+            "Kematian akibat bencana pekerjaan atau penyakit khidmat.",
+            "Tanggungan memenuhi syarat di bawah Akta 4.",
+            "Majikan melaporkan kematian kepada PERKESO dalam 30 hari."
+        ],
+        forms: [
+            "Borang 34 - Butiran Notis dan Tuntutan Faedah",
+            "Senarai Semak Borang 34",
+            "Borang BKA-1 - Pembayaran Faedah PERKESO Melalui Akaun Bank Penerima",
+            { name: "Akuan Balu Beragama Islam - FOT / Pencen Penakat (Lampiran A)", optional: true, note: "Bagi waris Islam" }
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan OB" },
+            { label: "Salinan sijil kematian atau permit kubur" },
+            { label: "Resit asal perbelanjaan pengurusan mayat", note: "Untuk tuntutan FPM; maksimum RM3,000." },
+            { label: "Salinan sijil nikah atau daftar perkahwinan" },
+            { label: "Salinan Kad Pengenalan balu/duda" },
+            { label: "Salinan sijil lahir atau Kad Pengenalan anak" },
+            { label: "Bukti pertalian ibu bapa, adik-beradik atau datuk/nenek", note: "Jika tiada balu/duda atau anak." },
+            { label: "Laporan polis atau laporan kemalangan", note: "Jika berkaitan." },
+            { label: "Penyata atau buku akaun bank pemohon" }
+        ],
+        steps: [
+            "Laporkan kematian kepada majikan dan PERKESO.",
+            "Isi Borang 34 (Butiran Kematian).",
+            "Sediakan sijil kematian, resit pengebumian dan bukti pertalian.",
+            "Hantar ke pejabat PERKESO.",
+            "Tuntutan FOT dan Faedah Pengurusan Mayat diproses bersama."
+        ],
+        notes: [
+            "FPM: bayaran maksimum RM3,000 atau jumlah resit sebenar, mana yang lebih rendah.",
+            "FOT: 90% gaji harian purata, minimum RM30 dan maksimum RM178.50 sehari.",
+            "Bahagian balu/duda 3/5 dan anak 2/5; jika tiada, ibu bapa 4/10, adik-beradik 3/10, datuk/nenek 4/10."
+        ],
+        source: {
+            label: "Senarai Semak Borang 34",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224-SS-DokumenBorang34.pdf"
+        }
+    },
+    {
+        id: "bgb",
+        title: "Bayaran Ganti Belanja",
+        subtitle: "Tuntutan balik kos rawatan perubatan",
+        icon: "🧾",
+        scheme: "Akta 4",
+        tag: "Bayaran Ganti Belanja",
+        desc: "Tuntutan balik kos rawatan perubatan yang diperoleh di klinik atau hospital bukan panel PERKESO.",
+        eligibility: [
+            "Rawatan diperoleh di klinik atau hospital bukan panel PERKESO.",
+            "Resit dan bil asal dikemukakan.",
+            "Kadar bayaran tertakluk kepada peraturan PERKESO atau Akta Fees 1951."
+        ],
+        forms: [
+            "Senarai Semak Bayaran Ganti Belanja",
+            "Tuntutan Bayaran Ganti Belanja Rawatan Perubatan PKS(P)24",
+            "Tuntutan Bayaran Ganti Belanja Laporan Perubatan PKS(P)24A",
+            "Tuntutan Bayaran Ganti Belanja Am PKS(P)26"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan (depan & belakang)" },
+            { label: "Bil asal rawatan perubatan" },
+            { label: "Resit asal bayaran" },
+            { label: "Salinan kad rawatan atau surat rujukan", note: "Untuk rawatan susulan pesakit luar." },
+            { label: "Laporan perubatan asal atau salinan disahkan", note: "Untuk tuntutan PKS(P)24A." },
+            { label: "Resit asal pembelian alat perubatan + surat pengesyoran doktor", note: "Untuk tuntutan am alatan pemulihan." },
+            { label: "Resit asal tiket perjalanan atau penginapan", note: "Untuk tuntutan am perjalanan." }
+        ],
+        steps: [
+            "Dapatkan rawatan di klinik atau hospital bukan panel.",
+            "Simpan semua bil dan resit asal.",
+            "Pilih borang PKS(P)24, 24A atau 26 mengikut jenis tuntutan.",
+            "Lampirkan dokumen sokongan.",
+            "Hantar ke pejabat PERKESO."
+        ],
+        notes: [
+            "Resit asal wajib; salinan mungkin tidak diterima.",
+            "Tuntutan berasingan mengikut jenis: rawatan, laporan perubatan, atau am (alatan/perjalanan).",
+            "Bawa dokumen asal semasa di kaunter untuk pengesahan."
+        ],
+        source: {
+            label: "Senarai Semak Bayaran Ganti Belanja",
+            url: "https://www.perkeso.gov.my/images/borang2017/Borang_Faedah/bayaran_ganti_belanja/SenaraiSemak_bgb.pdf"
+        }
+    },
+    {
+        id: "sip",
+        title: "Kehilangan Pekerjaan (SIP)",
+        subtitle: "Elaun Mencari Pekerjaan (EMP)",
+        icon: "💼",
+        scheme: "SIP",
+        tag: "Kehilangan Pekerjaan",
+        desc: "Elaun mencari pekerjaan dan bantuan pekerjaan semula untuk pekerja yang kehilangan pekerjaan.",
+        eligibility: [
+            "Mohon dalam 60 hari dari tarikh kehilangan pekerjaan.",
+            "Mempunyai caruman SIP yang mencukupi.",
+            "Kehilangan pekerjaan termasuk pemberhentian, VSS/MSS, penutupan tempat kerja, bankrap, pembuangan konstruktif, atau peletakan jawatan atas sebab tertentu."
+        ],
+        forms: [
+            "Borang SIPF 1 - Senarai Semak dan Permohonan Faedah SIP"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan (depan & belakang)" },
+            { label: "Surat pemberhentian daripada majikan", note: "Jika tiada, buat pengisytiharan Lampiran 1/2/3." },
+            { label: "Slip gaji 6 bulan sebelum kehilangan pekerjaan" },
+            { label: "Salinan akaun bank" },
+            { label: "Dokumen sokongan mengikut jenis kehilangan", note: "Surat JTK/JPP, kontrak perkhidmatan, rekod penggajian, laporan polis, dokumen VSS/MSS, surat peletakan jawatan." },
+            { label: "Surat tawaran kerja baharu + pengesahan majikan", note: "Untuk Elaun Bantuan Mobiliti (EBM), jika berkenaan." }
+        ],
+        steps: [
+            "Daftar akaun MYFutureJobs.",
+            "Isi Borang SIPF 1 dalam 60 hari.",
+            "Sediakan dokumen dan pengisytiharan jika dokumen tiada.",
+            "Hantar secara online atau ke pejabat PERKESO.",
+            "Hadir sesi bersama Pegawai Perkhidmatan Pekerjaan (ESO).",
+            "Terima bayaran 3 hingga 6 bulan jika layak."
+        ],
+        notes: [
+            "EMP dibayar 3 hingga 6 bulan mengikut syarat caruman.",
+            "EBSA: 25% baki EMP jika kembali bekerja awal (50% bagi kehilangan mulai 1 Oktober 2026).",
+            "Satu permohonan bagi satu kehilangan pekerjaan dengan majikan yang sama."
+        ],
+        source: {
+            label: "Senarai Semak Borang SIPF 1",
+            url: "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/090824%20-%20Borang_SIPF1-Borang%20Permohonan%20Faedah%20SIP.pdf"
+        }
+    },
+    {
+        id: "skssr",
+        title: "Suri Rumah (SKSSR)",
+        subtitle: "Tuntutan faedah suri rumah",
+        icon: "🏠",
+        scheme: "SKSSR",
+        tag: "Suri Rumah",
+        desc: "Tuntutan faedah Skim Keselamatan Sosial Suri Rumah untuk bencana domestik, keuzuran atau kematian.",
+        eligibility: [
+            "Suri rumah berdaftar di bawah SKSSR dan caruman aktif.",
+            "Bencana domestik, keuzuran kritikal, atau kematian.",
+            "Memenuhi syarat umur dan caruman di bawah skim SKSSR."
+        ],
+        forms: [
+            "Borang SR 6 - Tuntutan Faedah SKSSR",
+            "Senarai Semak Borang SR 6"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan Suri Rumah Berinsurans (SRB)" },
+            { label: "Perakuan perubatan / bil rawatan / cuti sakit", note: "Untuk bencana domestik." },
+            { label: "Laporan polis asal atau salinan disahkan", note: "Kemalangan dalam perjalanan." },
+            { label: "Laporan perubatan keuzuran kritikal + pengesahan majikan", note: "Jika SRB masih bekerja." },
+            { label: "Sijil kematian atau permit kubur" },
+            { label: "Resit perbelanjaan pengurusan mayat" },
+            { label: "Bukti pertalian (sijil nikah, IC, sijil lahir)" },
+            { label: "Penyata atau buku akaun bank" }
+        ],
+        steps: [
+            "Dapatkan rawatan dan dokumen sokongan.",
+            "Isi Borang SR 6.",
+            "Sediakan dokumen mengikut jenis tuntutan.",
+            "Hantar ke pejabat PERKESO atau Portal Suri.",
+            "Pantau status dan tambah dokumen jika dikueri."
+        ],
+        notes: [
+            "Borang SR 6 digunakan untuk bencana domestik, keuzuran dan kematian.",
+            "Pastikan caruman SKSSR aktif sebelum membuat tuntutan.",
+            "Bawa dokumen asal semasa di kaunter."
+        ],
+        source: {
+            label: "Senarai Semak Borang SR 6",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224_-SS_BORANG_SR6-NotisDanTuntutanFaedahSuriRumah.pdf"
+        }
+    },
+    {
+        id: "sps",
+        title: "Pekerjaan Sendiri (SPS)",
+        subtitle: "Tuntutan faedah pekerjaan sendiri",
+        icon: "🧑‍🔧",
+        scheme: "SPS",
+        tag: "Pekerjaan Sendiri",
+        desc: "Tuntutan faedah untuk orang berinsurans bekerja sendiri yang mengalami bencana pekerjaan, penyakit pekerjaan atau kematian.",
+        eligibility: [
+            "Berdaftar di bawah Skim Keselamatan Sosial Pekerjaan Sendiri (SPS).",
+            "Caruman aktif dan mencukupi.",
+            "Bencana pekerjaan, penyakit pekerjaan, atau kematian."
+        ],
+        forms: [
+            "Borang Tuntutan Faedah SPS / Borang PS 2",
+            "Senarai Semak Dokumen Tuntutan Faedah Skim Pekerjaan Sendiri"
+        ],
+        documents: [
+            { label: "Salinan Kad Pengenalan OBBS" },
+            { label: "Perakuan perubatan atau perakuan cuti sakit" },
+            { label: "Laporan polis asal atau salinan disahkan", note: "Kemalangan dalam perjalanan." },
+            { label: "Laporan perubatan atau laporan khas", note: "Untuk penyakit pekerjaan." },
+            { label: "Sijil kematian atau permit kubur" },
+            { label: "Resit perbelanjaan pengurusan mayat" },
+            { label: "Bukti pertalian" },
+            { label: "Penyata atau buku akaun bank" }
+        ],
+        steps: [
+            "Dapatkan rawatan dan dokumen sokongan.",
+            "Isi Borang PS 2.",
+            "Sediakan dokumen mengikut jenis tuntutan.",
+            "Hantar ke pejabat PERKESO terdekat.",
+            "Pantau status permohonan."
+        ],
+        notes: [
+            "Tuntutan SPS dihantar ke pejabat PERKESO terdekat.",
+            "Pastikan caruman SPS aktif sebelum membuat tuntutan.",
+            "Bawa dokumen asal semasa di kaunter."
+        ],
+        source: {
+            label: "Senarai Semak Borang PS 2",
+            url: "https://www.perkeso.gov.my/images/borang/2024/091224_-SS-BORANG_PS2-NotisDanTuntutanFaedahPekerjaanSendiri.pdf"
+        }
+    },
+    {
+        id: "pekerja-asing",
+        title: "Pekerja Asing",
+        subtitle: "Tuntutan faedah 34-PA",
+        icon: "🌏",
+        scheme: "Akta 4",
+        tag: "Pekerja Asing",
+        desc: "Tuntutan faedah untuk pekerja asing yang dilindungi di bawah Akta 4.",
+        eligibility: [
+            "Pekerja asing dengan pasport dan pas kerja yang sah.",
+            "Kemalangan, penyakit khidmat, keilatan atau kematian.",
+            "Majikan berdaftar dan caruman dibuat."
+        ],
+        forms: [
+            "Borang 34-PA - Butiran Notis dan Tuntutan Faedah Pekerja Asing",
+            "Senarai Semak Borang 34-PA"
+        ],
+        documents: [
+            { label: "Salinan pasport OBPA" },
+            { label: "Salinan pas kerja (PLKS / pas penggajian / pas khas)" },
+            { label: "Perakuan perubatan atau perakuan cuti sakit" },
+            { label: "Laporan polis asal atau salinan disahkan", note: "Kemalangan dalam perjalanan." },
+            { label: "Laporan perubatan atau laporan khas" },
+            { label: "Sijil kematian atau permit kubur" },
+            { label: "Resit perbelanjaan pengurusan mayat" },
+            { label: "Bukti pertalian (sijil nikah, IC negara asal, sijil lahir)" },
+            { label: "Bukti akaun bank", note: "Buku akaun/penyata; surat pengesahan bank luar Malaysia; profil eWallet." }
+        ],
+        steps: [
+            "Dapatkan rawatan dan dokumen sokongan.",
+            "Isi Borang 34-PA.",
+            "Sediakan pasport, pas kerja dan dokumen pertalian.",
+            "Hantar ke pejabat PERKESO.",
+            "Pantau status dan tambah dokumen jika dikueri."
+        ],
+        notes: [
+            "Borang 34-PA berasingan daripada Borang 34.",
+            "Dokumen dari negara asal perlu disahkan atau diterjemah jika perlu.",
+            "Bawa dokumen asal semasa di kaunter."
+        ],
+        source: {
+            label: "Senarai Semak Borang 34-PA",
+            url: "https://www.perkeso.gov.my/images/borang/pekerja_asing/bm/borang/100725-SENARAI_SEMAK_CHECKLIST_BORANG_34-PA_BILINGUAL_1.pdf"
+        }
+    }
+];
+
+/* Indeks borang: nama borang → data borang + kategori.
+   Digunakan oleh senarai semak supaya URL borang hanya disimpan sekali. */
+const FORM_INDEX = new Map();
+CATEGORIES.forEach(cat => {
+    cat.forms.forEach(form => {
+        if (!FORM_INDEX.has(form.name)) {
+            FORM_INDEX.set(form.name, { ...form, categoryTitle: cat.title });
+        }
+    });
+});
+
+/* ============================================================
    PEMETAAN LENCANA
    ============================================================ */
 const BADGE_MAP = {
@@ -257,6 +773,7 @@ const backToTop      = document.getElementById('backToTop');
 const mobileNavToggle= document.getElementById('mobileNavToggle');
 const mobileNav      = document.getElementById('mobileNav');
 const toast          = document.getElementById('toast');
+const checklistRoot  = document.getElementById('checklistRoot');
 
 let activeFilter = 'all';
 let activeQuery  = '';
@@ -555,6 +1072,290 @@ function clearActiveSidebar() {
 }
 
 /* ============================================================
+   SENARAI SEMAK — RENDER, PROGRESS & ROUTING
+   ============================================================ */
+const CHECKLIST_STORAGE_PREFIX = 'perkeso-semak-';
+
+function getChecklistSaved(id) {
+    try {
+        const raw = localStorage.getItem(CHECKLIST_STORAGE_PREFIX + id);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.filter(n => Number.isInteger(n)) : []);
+    } catch {
+        return new Set();
+    }
+}
+
+function saveChecklistSaved(id, set) {
+    try {
+        localStorage.setItem(CHECKLIST_STORAGE_PREFIX + id, JSON.stringify([...set]));
+    } catch {
+        /* Storan tidak tersedia — kemajuan tidak disimpan. */
+    }
+}
+
+function resolveChecklistForms(defs) {
+    return defs.map(def => {
+        const ref = typeof def === 'string' ? { name: def } : def;
+        const form = FORM_INDEX.get(ref.name);
+        if (!form) {
+            console.warn('Borang senarai semak tidak dijumpai:', ref.name);
+            return null;
+        }
+        return { ...form, optional: Boolean(ref.optional), note: ref.note || '' };
+    }).filter(Boolean);
+}
+
+function getChecklistById(id) {
+    return CHECKLISTS.find(item => item.id === id) || null;
+}
+
+function getActiveChecklistId() {
+    const match = window.location.hash.match(/^#semakan\/([a-z0-9-]+)$/);
+    return match ? match[1] : '';
+}
+
+function renderChecklistGrid() {
+    const cards = CHECKLISTS.map(item => {
+        const total = item.documents.length;
+        const done = [...getChecklistSaved(item.id)].filter(i => i >= 0 && i < total).length;
+        const progress = done > 0
+            ? `<span class="checklist-card-progress">${done}/${total} dokumen siap</span>`
+            : '';
+        return `
+        <a class="checklist-card" href="#semakan/${item.id}">
+            <span class="checklist-card-icon" aria-hidden="true">${item.icon}</span>
+            <span class="checklist-card-main">
+                <span class="checklist-card-meta">${escapeHtml(item.scheme)} &middot; ${escapeHtml(item.tag)}</span>
+                <span class="checklist-card-title">${escapeHtml(item.title)}</span>
+                <span class="checklist-card-sub">${escapeHtml(item.subtitle)}</span>
+                <span class="checklist-card-count">${item.forms.length} borang &middot; ${total} dokumen</span>
+                ${progress}
+            </span>
+            <span class="checklist-card-arrow" aria-hidden="true">&rarr;</span>
+        </a>`;
+    }).join('');
+
+    return `<div class="checklist-grid">${cards}</div>`;
+}
+
+function renderChecklistDetail(item) {
+    const forms = resolveChecklistForms(item.forms);
+    const total = item.documents.length;
+    const saved = getChecklistSaved(item.id);
+    const done = [...saved].filter(i => i >= 0 && i < total).length;
+    const percent = total ? Math.round((done / total) * 100) : 0;
+
+    const formsHtml = forms.map(form => {
+        const b = BADGE_MAP[form.type] || BADGE_MAP.pdf;
+        const isView = form.type === 'guide' || form.type === 'ref';
+        const safeUrl = String(form.url).replace(/'/g, '&#39;');
+        const meta = [form.categoryTitle, form.optional ? 'Jika perlu' : '', form.note || '']
+            .filter(Boolean).join(' · ');
+
+        return `
+        <div class="checklist-form-row">
+            <span class="badge ${b.cls}">${b.label}</span>
+            <div class="checklist-form-info">
+                <span class="checklist-form-name">${escapeHtml(form.name)}</span>
+                <span class="checklist-form-cat">${escapeHtml(meta)}</span>
+            </div>
+            <div class="checklist-form-actions">
+                <a class="checklist-mini-btn" href="${form.url}" target="_blank" rel="noopener noreferrer">${isView ? 'Lihat' : 'Muat Turun'}</a>
+                <button type="button" class="checklist-mini-btn checklist-mini-btn-ghost" data-copy="${safeUrl}" aria-label="Salin pautan ${escapeHtml(form.name)}">Salin</button>
+            </div>
+        </div>`;
+    }).join('');
+
+    const docsHtml = item.documents.map((doc, i) => {
+        const checked = saved.has(i);
+        return `
+        <label class="checklist-doc${checked ? ' is-done' : ''}">
+            <input type="checkbox" class="checklist-doc-input" data-doc-index="${i}" ${checked ? 'checked' : ''}>
+            <span class="checklist-doc-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="checklist-doc-text">
+                <span class="checklist-doc-label">${escapeHtml(doc.label)}</span>
+                ${doc.note ? `<small>${escapeHtml(doc.note)}</small>` : ''}
+            </span>
+        </label>`;
+    }).join('');
+
+    return `
+    <article class="checklist-detail" data-checklist="${item.id}">
+        <a class="checklist-back" href="#semakan">&larr; Kembali ke senarai semak</a>
+
+        <header class="checklist-detail-head">
+            <div class="checklist-detail-icon" aria-hidden="true">${item.icon}</div>
+            <div class="checklist-detail-title">
+                <div class="checklist-tags">
+                    <span class="checklist-tag">${escapeHtml(item.scheme)}</span>
+                    <span class="checklist-tag checklist-tag-soft">${escapeHtml(item.tag)}</span>
+                </div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p class="checklist-subtitle">${escapeHtml(item.subtitle)}</p>
+                <p class="checklist-desc">${escapeHtml(item.desc)}</p>
+            </div>
+        </header>
+
+        <div class="checklist-progress">
+            <div class="checklist-progress-text">
+                <span>Persiapan dokumen</span>
+                <strong data-progress-label>${done} / ${total} lengkap</strong>
+            </div>
+            <div class="checklist-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Kemajuan persiapan dokumen">
+                <div class="checklist-progress-bar" data-progress-bar style="width:${percent}%"></div>
+            </div>
+        </div>
+
+        <div class="checklist-columns">
+            <section class="checklist-block">
+                <h4>Kelayakan ringkas</h4>
+                <ul class="checklist-list">
+                    ${item.eligibility.map(text => `<li>${escapeHtml(text)}</li>`).join('')}
+                </ul>
+            </section>
+            <section class="checklist-block">
+                <h4>Borang diperlukan <span class="checklist-block-count">${forms.length} borang</span></h4>
+                <div class="checklist-forms">${formsHtml}</div>
+            </section>
+        </div>
+
+        <section class="checklist-block checklist-block-wide">
+            <h4>Dokumen sokongan <span class="checklist-block-count">${total} item</span></h4>
+            <div class="checklist-docs">${docsHtml}</div>
+        </section>
+
+        <div class="checklist-columns">
+            <section class="checklist-block">
+                <h4>Langkah permohonan</h4>
+                <ol class="checklist-steps">
+                    ${item.steps.map(text => `<li>${escapeHtml(text)}</li>`).join('')}
+                </ol>
+            </section>
+            <section class="checklist-block">
+                <h4>Nota penting</h4>
+                <ul class="checklist-notes">
+                    ${item.notes.map(text => `<li>${escapeHtml(text)}</li>`).join('')}
+                </ul>
+            </section>
+        </div>
+
+        <footer class="checklist-footer">
+            <div class="checklist-actions">
+                <button type="button" class="checklist-btn checklist-btn-print" data-print>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Cetak Senarai Semak
+                </button>
+                <button type="button" class="checklist-btn" data-reset>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                    Reset Tanda
+                </button>
+            </div>
+            <a class="checklist-source" href="${item.source.url}" target="_blank" rel="noopener noreferrer">
+                Sumber rasmi: ${escapeHtml(item.source.label)} &nearr;
+            </a>
+        </footer>
+    </article>`;
+}
+
+function updateChecklistProgress(detail, id) {
+    const inputs = [...detail.querySelectorAll('.checklist-doc-input')];
+    const total = inputs.length;
+    const done = inputs.filter(input => input.checked).length;
+    const percent = total ? Math.round((done / total) * 100) : 0;
+    const label = detail.querySelector('[data-progress-label]');
+    const bar = detail.querySelector('[data-progress-bar]');
+    const track = detail.querySelector('.checklist-progress-track');
+
+    if (label) label.textContent = `${done} / ${total} lengkap`;
+    if (bar) bar.style.width = `${percent}%`;
+    if (track) track.setAttribute('aria-valuenow', String(done));
+
+    const saved = new Set(
+        inputs.filter(input => input.checked).map(input => Number(input.dataset.docIndex))
+    );
+    saveChecklistSaved(id, saved);
+}
+
+function renderChecklistRoute() {
+    if (!checklistRoot) return;
+    const id = getActiveChecklistId();
+    const item = id ? getChecklistById(id) : null;
+    checklistRoot.innerHTML = item ? renderChecklistDetail(item) : renderChecklistGrid();
+}
+
+function scrollToChecklist() {
+    const section = document.getElementById('semakan');
+    if (!section) return;
+    const top = section.getBoundingClientRect().top + window.scrollY - 88;
+    window.scrollTo({ top, behavior: 'smooth' });
+}
+
+function focusChecklistRoute() {
+    if (!checklistRoot) return;
+    const target = checklistRoot.querySelector('.checklist-detail h3')
+        || document.querySelector('#semakan h2');
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+}
+
+if (checklistRoot) {
+    checklistRoot.addEventListener('change', e => {
+        const input = e.target.closest('.checklist-doc-input');
+        if (!input) return;
+        const detail = input.closest('.checklist-detail');
+        if (!detail) return;
+        const row = input.closest('.checklist-doc');
+        if (row) row.classList.toggle('is-done', input.checked);
+        updateChecklistProgress(detail, detail.dataset.checklist);
+    });
+
+    checklistRoot.addEventListener('click', e => {
+        const copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) {
+            window.copyToClipboard(copyBtn.getAttribute('data-copy'), copyBtn);
+            return;
+        }
+
+        const printBtn = e.target.closest('[data-print]');
+        if (printBtn) {
+            document.body.classList.add('printing-checklist');
+            window.print();
+            return;
+        }
+
+        const resetBtn = e.target.closest('[data-reset]');
+        if (!resetBtn) return;
+        const detail = resetBtn.closest('.checklist-detail');
+        if (!detail) return;
+
+        detail.querySelectorAll('.checklist-doc-input').forEach(input => {
+            input.checked = false;
+            const row = input.closest('.checklist-doc');
+            if (row) row.classList.remove('is-done');
+        });
+        updateChecklistProgress(detail, detail.dataset.checklist);
+        showToast('Tanda senarai semak telah direset');
+    });
+}
+
+window.addEventListener('afterprint', () => {
+    document.body.classList.remove('printing-checklist');
+});
+
+window.addEventListener('hashchange', () => {
+    if (!window.location.hash.startsWith('#semakan')) return;
+    renderChecklistRoute();
+    setTimeout(() => {
+        scrollToChecklist();
+        focusChecklistRoute();
+    }, 0);
+});
+
+/* ============================================================
    EVENT LISTENERS
    ============================================================ */
 searchInput.addEventListener('input', e => {
@@ -664,6 +1465,10 @@ document.addEventListener('keydown', e => {
 buildChips();
 buildCatNav();
 renderForms();
+renderChecklistRoute();
+if (window.location.hash.startsWith('#semakan')) {
+    setTimeout(scrollToChecklist, 0);
+}
 setupScrollSpy();
 
 // Placeholder ringkas untuk mobile, panjang untuk desktop
