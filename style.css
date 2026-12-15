@@ -494,29 +494,89 @@ mark {
     position: relative;
 }
 
+.filter-chips-viewport {
+    position: relative;
+}
+.filter-chips-viewport::before,
+.filter-chips-viewport::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 52px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.filter-chips-viewport::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg), transparent);
+}
+.filter-chips-viewport::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg), transparent);
+}
+.filter-chips-viewport.can-scroll-left::before,
+.filter-chips-viewport.can-scroll-right::after {
+    opacity: 1;
+}
+
 .filter-chips {
     display: flex;
+    flex-wrap: nowrap;
     gap: 8px;
     padding: 8px 4px 12px;
     overflow-x: auto;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 .filter-chips::-webkit-scrollbar {
-    height: 6px;
+    width: 0;
+    height: 0;
+    display: none;
 }
-.filter-chips::-webkit-scrollbar-track {
-    background: transparent;
+.filter-chips.is-dragging {
+    scroll-behavior: auto;
+    cursor: grabbing;
 }
-.filter-chips::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 99px;
+
+.chip-scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--ink-soft);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    place-items: center;
+    padding: 0 0 2px;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.filter-chips::-webkit-scrollbar-thumb:hover {
-    background: var(--muted);
+.chip-scroll-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
+.chip-scroll-btn:hover {
+    border-color: var(--primary-light);
+    color: var(--primary-light);
+}
+.chip-scroll-prev { left: 6px; }
+.chip-scroll-next { right: 6px; }
 
 .chip {
     background: var(--card);

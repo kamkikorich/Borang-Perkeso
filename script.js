@@ -767,6 +767,9 @@ const searchHint     = document.getElementById('searchHint');
 const statForms      = document.getElementById('statForms');
 const statCats       = document.getElementById('statCats');
 const chipsBox       = document.getElementById('filterChips');
+const chipsViewport  = document.querySelector('.filter-chips-viewport');
+const chipScrollPrev = document.getElementById('chipScrollPrev');
+const chipScrollNext = document.getElementById('chipScrollNext');
 const catNav         = document.getElementById('catNav');
 const catNavCount    = document.getElementById('catNavCount');
 const backToTop      = document.getElementById('backToTop');
@@ -778,6 +781,8 @@ const checklistRoot  = document.getElementById('checklistRoot');
 let activeFilter = 'all';
 let activeQuery  = '';
 let activeSection = null;
+let chipDragState = null;
+let suppressChipClick = false;
 
 /* Kira jumlah */
 const totalForms = CATEGORIES.reduce((s, c) => s + c.forms.length, 0);
@@ -846,6 +851,125 @@ function buildCatNav() {
         html += `<a href="#cat-${c.id}" data-cat="${c.id}" data-num="${i + 1}" title="${escapeHtml(c.title)}"><span class="cat-nav-text">${escapeHtml(c.shortTitle)}</span></a>`;
     });
     catNav.innerHTML = html;
+}
+
+function centerChip(chip) {
+    if (!chip) return;
+    const boxRect = chipsBox.getBoundingClientRect();
+    const chipRect = chip.getBoundingClientRect();
+    const fullyVisible = chipRect.left >= boxRect.left && chipRect.right <= boxRect.right;
+    if (!fullyVisible) {
+        chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        return;
+    }
+    const delta = (chipRect.left + chipRect.width / 2) - (boxRect.left + boxRect.width / 2);
+    if (Math.abs(delta) > 1) {
+        chipsBox.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+}
+
+function updateChipScrollControls() {
+    if (!chipsViewport || !chipScrollPrev || !chipScrollNext) return;
+    const maxScrollLeft = Math.max(0, chipsBox.scrollWidth - chipsBox.clientWidth);
+    const canScrollLeft = chipsBox.scrollLeft > 1;
+    const canScrollRight = chipsBox.scrollLeft < maxScrollLeft - 1;
+
+    chipsViewport.classList.toggle('can-scroll-left', canScrollLeft);
+    chipsViewport.classList.toggle('can-scroll-right', canScrollRight);
+    chipScrollPrev.classList.toggle('is-visible', canScrollLeft);
+    chipScrollNext.classList.toggle('is-visible', canScrollRight);
+    chipScrollPrev.disabled = !canScrollLeft;
+    chipScrollNext.disabled = !canScrollRight;
+}
+
+function setChipsScrollLeft(left) {
+    chipsBox.style.scrollBehavior = 'auto';
+    chipsBox.scrollLeft = left;
+    chipsBox.style.scrollBehavior = '';
+}
+
+function initChipScroller() {
+    if (!chipsBox || !chipsViewport || !chipScrollPrev || !chipScrollNext) return;
+
+    updateChipScrollControls();
+    chipsBox.addEventListener('scroll', updateChipScrollControls, { passive: true });
+    window.addEventListener('resize', updateChipScrollControls, { passive: true });
+    window.addEventListener('load', updateChipScrollControls, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateChipScrollControls);
+    }
+
+    chipScrollPrev.addEventListener('click', () => {
+        chipsBox.scrollBy({ left: -chipsBox.clientWidth * 0.8, behavior: 'smooth' });
+    });
+    chipScrollNext.addEventListener('click', () => {
+        chipsBox.scrollBy({ left: chipsBox.clientWidth * 0.8, behavior: 'smooth' });
+    });
+
+    chipsViewport.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const maxScrollLeft = Math.max(0, chipsBox.scrollWidth - chipsBox.clientWidth);
+        if (maxScrollLeft <= 0) return;
+
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 16;
+        else if (e.deltaMode === 2) delta *= chipsBox.clientWidth;
+
+        const current = chipsBox.scrollLeft;
+        const next = Math.max(0, Math.min(maxScrollLeft, current + delta));
+        if (next === current) return;
+
+        e.preventDefault();
+        setChipsScrollLeft(next);
+    }, { passive: false });
+
+    chipsBox.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        chipDragState = {
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startScrollLeft: chipsBox.scrollLeft,
+            moved: false
+        };
+    });
+
+    window.addEventListener('pointermove', e => {
+        if (!chipDragState || e.pointerId !== chipDragState.pointerId) return;
+        const dx = e.clientX - chipDragState.startX;
+        if (!chipDragState.moved && Math.abs(dx) > 4) {
+            chipDragState.moved = true;
+            chipsBox.classList.add('is-dragging');
+            try { chipsBox.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (!chipDragState.moved) return;
+        e.preventDefault();
+        chipsBox.scrollLeft = chipDragState.startScrollLeft - dx;
+    });
+
+    const endChipDrag = e => {
+        if (!chipDragState || e.pointerId !== chipDragState.pointerId) return;
+        if (chipDragState.moved) {
+            suppressChipClick = true;
+            setTimeout(() => { suppressChipClick = false; }, 0);
+        }
+        chipsBox.classList.remove('is-dragging');
+        chipDragState = null;
+    };
+    window.addEventListener('pointerup', endChipDrag);
+    window.addEventListener('pointercancel', endChipDrag);
+
+    chipsBox.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const chips = Array.from(chipsBox.querySelectorAll('.chip'));
+        const currentIndex = chips.indexOf(document.activeElement);
+        if (currentIndex === -1) return;
+
+        e.preventDefault();
+        const direction = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIndex = (currentIndex + direction + chips.length) % chips.length;
+        chips[nextIndex].focus();
+        centerChip(chips[nextIndex]);
+    });
 }
 
 /* ============================================================
@@ -1019,6 +1143,7 @@ function resetAll() {
         c.classList.toggle('active', on);
         c.setAttribute('aria-selected', on);
     });
+    centerChip(document.querySelector('.chip[data-filter="all"]'));
     renderForms();
 }
 
@@ -1373,6 +1498,11 @@ clearBtn.addEventListener('click', () => {
 });
 
 chipsBox.addEventListener('click', e => {
+    if (suppressChipClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+    }
     const chip = e.target.closest('.chip');
     if (!chip) return;
     document.querySelectorAll('.chip').forEach(c => {
@@ -1382,6 +1512,7 @@ chipsBox.addEventListener('click', e => {
     chip.classList.add('active');
     chip.setAttribute('aria-selected', 'true');
     activeFilter = chip.dataset.filter;
+    centerChip(chip);
     renderForms();
     // Smooth scroll ke kawasan borang
     const target = document.getElementById('formsRoot');
@@ -1408,6 +1539,7 @@ catNav.addEventListener('click', e => {
             c.classList.toggle('active', on);
             c.setAttribute('aria-selected', on);
         });
+        centerChip(document.querySelector(`.chip[data-filter="${catId}"]`));
         renderForms();
     }
 
@@ -1464,6 +1596,7 @@ document.addEventListener('keydown', e => {
    ============================================================ */
 buildChips();
 buildCatNav();
+initChipScroller();
 renderForms();
 renderChecklistRoute();
 if (window.location.hash.startsWith('#semakan')) {
