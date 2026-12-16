@@ -2,14 +2,14 @@
 
 Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keningau, Sabah. Semua borang disusun mengikut kategori dengan pautan terus ke laman rasmi [perkeso.gov.my](https://www.perkeso.gov.my).
 
-![Kategori](https://img.shields.io/badge/Kategori-15-blue) ![Borang](https://img.shields.io/badge/Borang-91-green) ![Senarai%20Semak](https://img.shields.io/badge/Senarai%20Semak-11-purple) ![Pautan](https://img.shields.io/badge/Pautan-100%25%20Rasmi-yellow)
+![Kategori](https://img.shields.io/badge/Kategori-15-blue) ![Borang](https://img.shields.io/badge/Borang-91-green) ![Senarai%20Semak](https://img.shields.io/badge/Senarai%20Semak-12-purple) ![Pautan](https://img.shields.io/badge/Pautan-100%25%20Rasmi-yellow)
 
 ## ✨ Ciri-ciri
 
 - 🔍 **Carian langsung** dengan penyorotan kata kunci
 - 🏷️ **Penapis kategori** (chip) — dijana automatik dari data
 - 🎨 **Lencana berwarna** mengikut jenis dokumen (PDF, Senarai Semak, Panduan, Rujukan)
-- ✅ **11 senarai semak permohonan** — kemalangan, HUK, penyakit khidmat, pencen ilat, pencen penakat, kematian bencana kerja, BGB, SIP, SKSSR, SPS & pekerja asing
+- ✅ **12 senarai semak permohonan** — kemalangan, HUK, penyakit khidmat, pencen ilat, pencen penakat, kematian bencana kerja, BGB, SIP, SKSSR, SPS, pekerja asing & bayaran balik caruman
 - 📊 **Kemajuan dokumen** disimpan dalam pelayar + butang cetak
 - 📱 Sepenuhnya **responsif** (desktop, tablet, telefon)
 - 📞 Maklumat pejabat Keningau (alamat, telefon, jam operasi)
@@ -25,7 +25,7 @@ Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keninga
 └── README.md
 ```
 
-## ✅ Senarai Semak Permohonan (11)
+## ✅ Senarai Semak Permohonan (12)
 
 | Senario | Borang teras | Dokumen kunci |
 |---------|--------------|---------------|
@@ -40,6 +40,7 @@ Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keninga
 | Suri Rumah (SKSSR) | SR 6 | dokumen bencana/keuzuran/kematian |
 | Pekerjaan Sendiri (SPS) | PS 2 | dokumen bencana/penyakit/kematian |
 | Pekerja Asing | Borang 34-PA | pasport, pas kerja, dokumen sokongan |
+| Bayaran Balik Caruman (Akta 4 & Akta 800) | PKS(K)50, PKS(K)50A, PKS(K)50 SIP, PKS(K)50A SIP | surat majikan, resit bayaran, Borang 8A, penyata bank |
 
 ## 📊 Kandungan (15 Kategori, 91 Borang)
 

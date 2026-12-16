@@ -733,6 +733,62 @@ const CHECKLISTS = [
             label: "Senarai Semak Borang 34-PA",
             url: "https://www.perkeso.gov.my/images/borang/pekerja_asing/bm/borang/100725-SENARAI_SEMAK_CHECKLIST_BORANG_34-PA_BILINGUAL_1.pdf"
         }
+    },
+    {
+        id: "bayaran-balik",
+        title: "Bayaran Balik Caruman",
+        subtitle: "Permohonan bayaran balik caruman & FCLB (Akta 4 & Akta 800)",
+        icon: "💳",
+        scheme: "Akta 4 & Akta 800",
+        tag: "Caruman & FCLB",
+        desc: "Untuk majikan memohon bayaran balik caruman atau FCLB yang tersalah bayar di bawah Akta 4 (PERKESO) dan Akta 800 (SIP) dalam tempoh 2 tahun dari tarikh bayaran.",
+        eligibility: [
+            "Permohonan dibuat dalam tempoh 2 tahun dari tarikh caruman dibayar (Peraturan 44, Peraturan-Peraturan (Am) Keselamatan Sosial Pekerja 1971 bagi Akta 4; Peraturan 19, Peraturan-Peraturan SIP (Pendaftaran dan Caruman) 2017 bagi Akta 800).",
+            "Bayaran berganda (double payment): majikan membayar caruman lebih daripada sekali bagi bulan caruman yang sama.",
+            "Terlebih bayar (overpayment): kesilapan pengiraan gaji atau kategori caruman (contohnya membayar Jenis Pertama bagi pekerja berumur 60 tahun ke atas yang sepatutnya Jenis Kedua di bawah Akta 4).",
+            "Caruman bagi pekerja yang telah berhenti kerja: bayaran diteruskan selepas pekerja meletak jawatan atau ditamatkan perkhidmatan.",
+            "Individu tidak layak atau dikecualikan: pemilik tunggal, rakan kongsi, pasangan pemilik tunggal; khusus Akta 800 (SIP) — pekerja berumur 60 tahun ke atas, pekerja 57 tahun ke atas tanpa caruman terdahulu sebelum umur 57 tahun, serta pekerja asing.",
+            "Kesilapan Kod Majikan atau tersalah bayar FCLB (Faedah Caruman Lewat Bayar) yang tidak terpakai atau tidak sah."
+        ],
+        forms: [
+            { name: "Borang PKS(K)50 - Permohonan Bayaran Balik Caruman / FCLB / Kompaun", note: "Untuk Akta 4 (PERKESO)" },
+            { name: "Borang PKS(K)50A - Jadual Butir-Butir Caruman Yang Tersalah Bayar", note: "Untuk Akta 4 (PERKESO)" },
+            { name: "Senarai Semak Bayaran Balik Caruman/FCLB/Kompaun", note: "Rujukan Akta 4" },
+            { name: "Borang PKS(K)50 SIP - Permohonan Bayaran Balik", note: "Untuk Akta 800 (SIP)" },
+            { name: "Borang PKS(K)50A SIP - Jadual Butir-Butir Caruman Yang Tersalah Bayar", note: "Untuk Akta 800 (SIP)" },
+            { name: "Senarai Semak Permohonan Bayaran Balik SIP", note: "Rujukan Akta 800 (SIP)" },
+            { name: "Borang Pengesahan Business Registration Number BRN", optional: true, note: "Pengesahan BRN untuk pengkreditan EFT" }
+        ],
+        documents: [
+            { label: "Borang PKS(K)50 & PKS(K)50A (Akta 4) dan/atau Borang PKS(K)50 SIP & PKS(K)50A SIP (Akta 800)", note: "Wajib — lengkap diisi & ditandatangani majikan, atau cetakan permohonan Portal ASSIST." },
+            { label: "Surat rasmi permohonan daripada majikan", note: "Wajib — menyatakan alasan permohonan bayaran balik dengan jelas." },
+            { label: "Salinan resit bayaran / bukti pembayaran", note: "Wajib — resit bank, slip FPX atau resit rasmi PERKESO bagi bulan dipohon." },
+            { label: "Salinan Jadual Caruman / Borang 8A", note: "Wajib — atau Contribution Schedule daripada Portal ASSIST bagi bulan terlibat." },
+            { label: "Salinan penyata bank majikan (muka hadapan)", note: "Wajib — memaparkan nama syarikat, nama bank dan nombor akaun aktif bagi pengkreditan EFT." },
+            { label: "Surat peletakan jawatan / penamatan perkhidmatan & rekod kemaskini tarikh berhenti ASSIST", note: "Khusus kes pekerja yang telah berhenti kerja." },
+            { label: "Salinan slip gaji (payslip) & daftar gaji (payroll)", note: "Khusus kes terlebih bayar / kesilapan gaji bagi bulan berkaitan." },
+            { label: "Kedua-dua salinan resit pembayaran", note: "Khusus kes bayaran berganda bagi membuktikan bayaran dibuat dua kali pada bulan sama." },
+            { label: "Salinan Kad Pengenalan atau pasport / permit kerja pekerja", note: "Khusus kes pekerja tidak layak / had umur / pekerja asing." },
+            { label: "Salinan pendaftaran perniagaan/syarikat (SSM)", note: "Khusus kes pemilik tunggal / rakan kongsi — Borang A/B/D atau Seksyen 17/58." }
+        ],
+        steps: [
+            "Sahkan caruman yang tersalah bayar masih dalam tempoh 2 tahun dari tarikh bayaran.",
+            "Kemaskini rekod berkaitan di Portal ASSIST terlebih dahulu (contohnya tarikh berhenti kerja pekerja jika berkaitan).",
+            "Lengkapkan Borang PKS(K)50 & PKS(K)50A (Akta 4) dan/atau Borang PKS(K)50 SIP & PKS(K)50A SIP (Akta 800) bersama surat rasmi permohonan majikan.",
+            "Sediakan semua dokumen wajib dan dokumen sokongan khusus mengikut jenis kesilapan serta salinan penyata bank majikan untuk EFT.",
+            "Hantar permohonan melalui Portal ASSIST atau serah di kaunter Pejabat PERKESO berdekatan.",
+            "PERKESO akan membuat semakan dalaman (status majikan, tunggakan caruman/FCLB untuk pelarasan offset, dan rekod tuntutan faedah pekerja) sebelum kelulusan."
+        ],
+        notes: [
+            "Syarat pelarasan (offset): sekiranya majikan mempunyai tunggakan caruman atau tunggakan FCLB, amaun bayaran balik akan dilaraskan terlebih dahulu untuk melangsaikan tunggakan tersebut.",
+            "Bayaran balik tidak dibenarkan (atau akan ditolak jumlahnya) jika pekerja terlibat telah menerima sebarang bayaran faedah daripada caruman tersebut.",
+            "Semakan dalaman PERKESO merangkumi pengesahan status majikan (Aktif / Dorman), kemaskini caruman semasa, semakan tunggakan caruman/FCLB dan rekod tuntutan faedah pekerja.",
+            "Nota borang Akta 800 (SIP): borang rasmi bayaran balik caruman ialah Borang PKS(K)50 SIP & PKS(K)50A SIP (Borang SIP 3 adalah untuk Pemberhentian Sebagai Majikan)."
+        ],
+        source: {
+            label: "Senarai Semak Bayaran Balik Caruman/FCLB/Kompaun (Akta 4)",
+            url: "https://www.perkeso.gov.my/images/borang2017/Borang_Pendaftaran_Caruman/permohonan_bbc/210620_-_Senarai_Semak_Dokumen_Permohonan_Bayaran_Balik_Caruman_FCLB_Kompaun.pdf"
+        }
     }
 ];
 
