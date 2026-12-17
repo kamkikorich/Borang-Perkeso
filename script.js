@@ -134,7 +134,7 @@ const CATEGORIES = [
         "title": "Sistem Insurans Pekerjaan (SIP)",
         "shortTitle": "SIP",
         "icon": "🛡️",
-        "desc": "Borang tuntutan faedah kehilangan pekerjaan, bayaran balik & rayuan SIP.",
+        "desc": "Borang tuntutan faedah kehilangan pekerjaan, bayaran balik, rayuan & rujukan Seksyen 45F SIP.",
         "forms": [
             { "name": "Borang SIPF 1 - Senarai Semak dan Permohonan Faedah SIP", "subcategory": "Faedah SIP", "type": "checklist", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/090824%20-%20Borang_SIPF1-Borang%20Permohonan%20Faedah%20SIP.pdf" },
             { "name": "Senarai Semak Permohonan Bayaran Balik SIP", "subcategory": "Bayaran Balik SIP", "type": "checklist", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/210620_-_Senarai_Semak_Permohonan_Bayaran_Balik_Sistem_Insurans_Pekerjaan_SIP.pdf" },
@@ -142,7 +142,8 @@ const CATEGORIES = [
             { "name": "Borang PKS(K)50A SIP - Jadual Butir-Butir Caruman Yang Tersalah Bayar", "subcategory": "Bayaran Balik SIP", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/BORANG_50A.pdf" },
             { "name": "Borang Pengesahan Business Registration Number BRN", "subcategory": "Bayaran Balik SIP", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/210620_-_BORANG_PENGESAHAN_BRN.pdf" },
             { "name": "Borang Permohonan JRKS SIP - Pemohon Melawan PERKESO", "subcategory": "Rayuan SIP", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/080922_-_Borang_Permohonan_Sistem_Insurans_Pekerjaan_Jemaah_Rayuan_Keselamatan_Sosial_melawan_PERKESO_dan_Tatacara_Mengisi_Boran.pdf" },
-            { "name": "Borang Permohonan JRKS SIP - Pemohon Melawan Mana-Mana Pihak", "subcategory": "Rayuan SIP", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/080922_-_Borang_Permohonan_Sistem_Insurans_Pekerjaan_Jemaah_Rayuan_Keselamatan_Sosial_melawan_Mana-Mana_Pihak_dan_Tatacara_Mengi.pdf" }
+            { "name": "Borang Permohonan JRKS SIP - Pemohon Melawan Mana-Mana Pihak", "subcategory": "Rayuan SIP", "type": "pdf", "url": "https://www.perkeso.gov.my/images/borang2017/Borang_SIP/080922_-_Borang_Permohonan_Sistem_Insurans_Pekerjaan_Jemaah_Rayuan_Keselamatan_Sosial_melawan_Mana-Mana_Pihak_dan_Tatacara_Mengi.pdf" },
+            { "name": "Soalan Lazim (FAQ) Seksyen 45F Akta 800 - Kewajipan Pelaporan Kekosongan Jawatan", "subcategory": "Pelaporan Kekosongan", "type": "ref", "url": "borang/FAQ_Seksyen_45F_Akta_800.pdf" }
         ]
     },
     {
@@ -564,9 +565,9 @@ const CHECKLISTS = [
         title: "Kehilangan Pekerjaan (SIP)",
         subtitle: "Elaun Mencari Pekerjaan (EMP)",
         icon: "💼",
-        scheme: "SIP",
+        scheme: "Akta 800 (SIP)",
         tag: "Kehilangan Pekerjaan",
-        desc: "Elaun mencari pekerjaan dan bantuan pekerjaan semula untuk pekerja yang kehilangan pekerjaan.",
+        desc: "Elaun mencari pekerjaan, latihan dan bantuan pekerjaan semula untuk pekerja yang kehilangan pekerjaan di bawah Akta Sistem Insurans Pekerjaan dan Perkhidmatan Pekerjaan 2017 [Akta 800].",
         eligibility: [
             "Mohon dalam 60 hari dari tarikh kehilangan pekerjaan.",
             "Mempunyai caruman SIP yang mencukupi.",
@@ -581,7 +582,7 @@ const CHECKLISTS = [
             { label: "Slip gaji 6 bulan sebelum kehilangan pekerjaan" },
             { label: "Salinan akaun bank" },
             { label: "Dokumen sokongan mengikut jenis kehilangan", note: "Surat JTK/JPP, kontrak perkhidmatan, rekod penggajian, laporan polis, dokumen VSS/MSS, surat peletakan jawatan." },
-            { label: "Surat tawaran kerja baharu + pengesahan majikan", note: "Untuk Elaun Bantuan Mobiliti (EBM), jika berkenaan." }
+            { label: "Surat tawaran kerja baharu + pengesahan majikan", note: "Untuk Elaun Bantuan Mobiliti (EBM) RM1,000 sekaligus jika lokasi pekerjaan baharu melebihi 100 km dari tempat tinggal." }
         ],
         steps: [
             "Daftar akaun MYFutureJobs.",
@@ -593,7 +594,7 @@ const CHECKLISTS = [
         ],
         notes: [
             "EMP dibayar 3 hingga 6 bulan mengikut syarat caruman.",
-            "EBSA: 25% baki EMP jika kembali bekerja awal (50% bagi kehilangan mulai 1 Oktober 2026).",
+            "Penambahbaikan faedah pindaan Akta 800: EBSA ditingkatkan kepada 50% daripada baki EMP yang belum dibayar; Elaun Latihan (EL) ditingkatkan kepada RM30 sehari; had maksimum Fi Latihan (FL) ditingkatkan daripada RM4,000 kepada RM7,000; dan faedah baharu Elaun Bantuan Mobiliti (EBM) RM1,000 dibayar sekaligus bagi pekerjaan melebihi 100 km dari tempat tinggal.",
             "Satu permohonan bagi satu kehilangan pekerjaan dengan majikan yang sama."
         ],
         source: {
@@ -788,6 +789,52 @@ const CHECKLISTS = [
         source: {
             label: "Senarai Semak Bayaran Balik Caruman/FCLB/Kompaun (Akta 4)",
             url: "https://www.perkeso.gov.my/images/borang2017/Borang_Pendaftaran_Caruman/permohonan_bbc/210620_-_Senarai_Semak_Dokumen_Permohonan_Bayaran_Balik_Caruman_FCLB_Kompaun.pdf"
+        }
+    },
+    {
+        id: "pelaporan-kekosongan",
+        title: "Pelaporan Kekosongan Jawatan",
+        subtitle: "Kewajipan majikan di MYFutureJobs (Seksyen 45F Akta 800)",
+        icon: "📢",
+        scheme: "Akta 800",
+        tag: "Majikan & MYFutureJobs",
+        desc: "Panduan pematuhan kewajipan majikan melaporkan kekosongan jawatan atau jawatan baharu di portal MYFutureJobs di bawah Seksyen 45F Akta Sistem Insurans Pekerjaan dan Perkhidmatan Pekerjaan 2017 [Akta 800], berkuat kuasa mulai 2 Januari 2027.",
+        eligibility: [
+            "Kriteria 1 (Saiz majikan): Sektor pembuatan 75 pekerja atau lebih; sektor bukan pembuatan 30 pekerja atau lebih (merangkumi semua pekerja berkontrak perkhidmatan termasuk pekerja tempatan, pekerja asing & pekerja kontrak; rujuk MSIC di msic.stats.gov.my).",
+            "Kriteria 2 (Kumpulan MASCO & jenis pekerjaan): Kumpulan MASCO 1 hingga 4 (Pengurus, Profesional, Juruteknik & Profesional Bersekutu, Pekerja Sokongan Perkeranian), atau Kumpulan 5 hingga 9 yang mensyaratkan kelayakan Diploma/Ijazah Sarjana Muda/Sarjana/PhD/DLKM Tahap 5/DKM Tahap 4/SKM Tahap 3 atau setaraf; bagi jawatan tetap atau kontrak melebihi 90 hari.",
+            "Pengambilan pekerja asing & pegawai dagang: Tiada pengecualian — semua kekosongan jawatan bagi pengambilan pekerja asing wajib dilaporkan di MYFutureJobs tanpa mengira saiz majikan atau kategori jawatan (di Sarawak, boleh dilaporkan melalui MYFutureJobs atau JobsSarawak).",
+            "Dikecualikan: Majikan sektor awam & badan berkanun (GLIC & GLC tetap tertakluk jika memenuhi kriteria), pekerjaan domestik di isi rumah persendirian, kontrak tidak melebihi 3 bulan, latihan industri, perantisan, program latihan graduan, kenaikan pangkat, pertukaran dalaman, penyerapan pekerja kontrak ke tetap (jurang tidak melebihi 30 hari) serta peminjaman pekerja (secondment) sedia ada."
+        ],
+        forms: [
+            { name: "Soalan Lazim (FAQ) Seksyen 45F Akta 800 - Kewajipan Pelaporan Kekosongan Jawatan", note: "Rujukan rasmi 45 soalan lazim (PERKESO / MYFutureJobs)" }
+        ],
+        documents: [
+            { label: "Nombor pendaftaran syarikat (SSM) atau kod majikan PERKESO", note: "Diperlukan bagi pendaftaran akaun majikan MYFutureJobs; syarikat induk, anak syarikat atau cawangan dengan kod majikan berbeza wajib mendaftar akaun berasingan." },
+            { label: "Maklumat sektor perniagaan & jumlah pekerja semasa (MSIC)", note: "Tentukan sektor pembuatan atau bukan pembuatan di msic.stats.gov.my berdasarkan aktiviti ekonomi utama syarikat." },
+            { label: "Pengelasan kumpulan pekerjaan (MASCO) & syarat kelayakan jawatan", note: "Semak kumpulan MASCO bagi setiap jawatan di emasco.mohr.gov.my." },
+            { label: "Butiran kekosongan jawatan & deskripsi tugas (Job Description) lengkap", note: "Merangkumi nama jawatan, bilangan kekosongan (sehingga 999 bagi lokasi kerja yang sama), tarikh tutup permohonan, lokasi kerja dan kriteria kelayakan." },
+            { label: "Maklumat pengisian jawatan selepas pengambilan pekerja dibuat", note: "Status pengisian jawatan (Ya/Tidak), bilangan kekosongan yang telah diisi, dan sumber pengambilan pekerja." },
+            { label: "Pemakluman e-mel bagi pengambilan sulit (confidential recruitment)", note: "Jika berkaitan — e-mel ke myfuturejobs@perkeso.gov.my dengan tajuk #confidentialrecruitment sebelum pelantikan dibuat." }
+        ],
+        steps: [
+            "Semak sama ada syarikat dan jawatan memenuhi kriteria wajib lapor (saiz majikan, kumpulan MASCO, tempoh kontrak melebihi 90 hari, atau pengambilan pekerja asing).",
+            "Daftar atau log masuk akaun majikan di portal MYFutureJobs (myfuturejobs.gov.my) secara percuma.",
+            "Iklankan kekosongan jawatan sekurang-kurangnya 14 hari bekerja sebelum pengambilan dibuat; terbitkan iklan berasingan bagi setiap lokasi kerja berbeza (pekerja jarak jauh nyatakan lokasi pejabat utama/ibu pejabat).",
+            "Bagi pengambilan sulit (confidential recruitment), maklumkan PERKESO melalui e-mel ke myfuturejobs@perkeso.gov.my dengan tajuk #confidentialrecruitment sebelum pelantikan dibuat.",
+            "Setiap iklan aktif sehingga maksimum 30 hari — jika pengambilan masih berterusan, aktifkan semula iklan atau guna fungsi 'Duplicate/Salin Iklan'; jika dibatalkan, tukar status kepada 'Ditutup' (Closed).",
+            "Kemas kini status pengisian jawatan (status, bilangan diisi dan sumber pengambilan) di MYFutureJobs sekurang-kurangnya 7 hari bekerja selepas tarikh jawatan diisi."
+        ],
+        notes: [
+            "Berkuat kuasa mulai 2 Januari 2027; garis panduan pelaksanaan, peraturan dan dokumen rasmi berkaitan diterbitkan di perkeso.gov.my mulai Disember 2026.",
+            "Proses pelaporan dan padanan pekerjaan di MYFutureJobs adalah percuma; majikan masih bebas mengiklan di platform lain serta bebas memilih calon daripada mana-mana saluran pengambilan.",
+            "Tiada pengecualian bagi pengambilan segera atau keperluan kritikal — majikan tetap perlu melaporkan kekosongan di MYFutureJobs sebelum pengambilan dibuat walaupun kurang daripada 14 hari bekerja.",
+            "Pengaturan EOR/PEO: Pihak yang menandatangani kontrak pekerjaan (EOR atau syarikat klien) bertanggungjawab melaporkan kekosongan; EOR/PEO atau agensi pekerjaan boleh mengiklan bagi pihak majikan dengan persetujuan, tetapi tanggungjawab pematuhan kekal pada majikan sah.",
+            "Penguatkuasaan: Kegagalan melaporkan kekosongan jawatan merupakan kesalahan di bawah Seksyen 45F(4) Akta 800 (hukuman denda) dan boleh dikompaun di bawah Seksyen 77(1) Akta 800 dengan amaun tidak melebihi 50% daripada denda maksimum.",
+            "Bantuan & pertanyaan: Talian Khidmat Pelanggan PERKESO 1-300-22-8000 atau e-mel myfuturejobs@perkeso.gov.my."
+        ],
+        source: {
+            label: "Portal Rasmi MYFutureJobs (Seksyen 45F Akta 800)",
+            url: "https://myfuturejobs.gov.my"
         }
     }
 ];

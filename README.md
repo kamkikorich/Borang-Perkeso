@@ -2,14 +2,14 @@
 
 Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keningau, Sabah. Semua borang disusun mengikut kategori dengan pautan terus ke laman rasmi [perkeso.gov.my](https://www.perkeso.gov.my).
 
-![Kategori](https://img.shields.io/badge/Kategori-15-blue) ![Borang](https://img.shields.io/badge/Borang-91-green) ![Senarai%20Semak](https://img.shields.io/badge/Senarai%20Semak-12-purple) ![Pautan](https://img.shields.io/badge/Pautan-100%25%20Rasmi-yellow)
+![Kategori](https://img.shields.io/badge/Kategori-15-blue) ![Borang](https://img.shields.io/badge/Borang-92-green) ![Senarai%20Semak](https://img.shields.io/badge/Senarai%20Semak-13-purple) ![Pautan](https://img.shields.io/badge/Pautan-100%25%20Rasmi-yellow)
 
 ## ✨ Ciri-ciri
 
 - 🔍 **Carian langsung** dengan penyorotan kata kunci
 - 🏷️ **Penapis kategori** (chip) — dijana automatik dari data
 - 🎨 **Lencana berwarna** mengikut jenis dokumen (PDF, Senarai Semak, Panduan, Rujukan)
-- ✅ **12 senarai semak permohonan** — kemalangan, HUK, penyakit khidmat, pencen ilat, pencen penakat, kematian bencana kerja, BGB, SIP, SKSSR, SPS, pekerja asing & bayaran balik caruman
+- ✅ **13 senarai semak permohonan** — kemalangan, HUK, penyakit khidmat, pencen ilat, pencen penakat, kematian bencana kerja, BGB, SIP, SKSSR, SPS, pekerja asing, bayaran balik caruman & pelaporan kekosongan jawatan Seksyen 45F
 - 📊 **Kemajuan dokumen** disimpan dalam pelayar + butang cetak
 - 📱 Sepenuhnya **responsif** (desktop, tablet, telefon)
 - 📞 Maklumat pejabat Keningau (alamat, telefon, jam operasi)
@@ -25,7 +25,7 @@ Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keninga
 └── README.md
 ```
 
-## ✅ Senarai Semak Permohonan (12)
+## ✅ Senarai Semak Permohonan (13)
 
 | Senario | Borang teras | Dokumen kunci |
 |---------|--------------|---------------|
@@ -41,26 +41,27 @@ Laman web pusat muat turun borang-borang rasmi **PERKESO** untuk Pejabat Keninga
 | Pekerjaan Sendiri (SPS) | PS 2 | dokumen bencana/penyakit/kematian |
 | Pekerja Asing | Borang 34-PA | pasport, pas kerja, dokumen sokongan |
 | Bayaran Balik Caruman (Akta 4 & Akta 800) | PKS(K)50, PKS(K)50A, PKS(K)50 SIP, PKS(K)50A SIP | surat majikan, resit bayaran, Borang 8A, penyata bank |
+| Pelaporan Kekosongan Jawatan (Seksyen 45F Akta 800) | FAQ Seksyen 45F Akta 800 (Rujukan) | SSM/kod majikan, sektor MSIC, kumpulan MASCO, JD, status pengisian MYFutureJobs |
 
-## 📊 Kandungan (15 Kategori, 91 Borang)
+## 📊 Kandungan (15 Kategori, 92 Borang & Rujukan)
 
 | # | Kategori | Borang |
 |---|----------|--------|
-| 1 | Pendaftaran Majikan & Pekerja | 11 |
-| 2 | Tuntutan Faedah (Akta 4) | 9 |
-| 3 | Perakuan 117 (Akta 4) | 13 |
+| 1 | Pendaftaran Majikan & Pekerja | 12 |
+| 2 | Tuntutan Faedah Akta 4 | 9 |
+| 3 | Perakuan Status Penerima Faedah / Peraturan 117 | 13 |
 | 4 | Perakuan Anak Belajar | 3 |
 | 5 | Laporan Perubatan | 5 |
 | 6 | Bayaran Ganti Belanja | 4 |
-| 7 | Dialisis | 2 |
+| 7 | Faedah Rawatan | 2 |
 | 8 | Pinjaman Pendidikan | 4 |
-| 9 | SIP — Faedah & Bayaran Balik | 5 |
+| 9 | Sistem Insurans Pekerjaan (SIP) | 8 |
 | 10 | Pekerja Asing | 6 |
-| 11 | SKSSR | 6 |
-| 12 | Pekerjaan Sendiri (SPS) | 8 |
-| 13 | Bayaran Balik Caruman / Kompaun | 5 |
-| 14 | Rayuan / JRKS / TKS | 7 |
-| 15 | Lain-Lain | 3 |
+| 11 | Skim Keselamatan Sosial Suri Rumah (SKSSR) | 6 |
+| 12 | Skim Keselamatan Sosial Pekerjaan Sendiri (SPS) | 8 |
+| 13 | Rayuan / JRKS / TKS | 6 |
+| 14 | Bayaran Balik Caruman / FCLB / Kompaun | 5 |
+| 15 | Bayaran Balik Direct Debit / e-Mandate | 1 |
 
 ## 🚀 Cara Guna
 
